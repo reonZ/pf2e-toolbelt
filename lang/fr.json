@@ -120,19 +120,58 @@
       },
       "autoCover": {
         "title": "Abri automatique",
+        "coverEnabled": {
+          "name": "Mode abri",
+          "hint": "En mode manuel, le module ne calculera aucun abri pour vous, mais vous pouvez toujours le paramétrer dans la fenêtre contextuelle des modificateurs.",
+          "choices": {
+            "both": "Murs et créatures",
+            "creature": "Créatures uniquement",
+            "disabled": "Désactivé",
+            "manual": "Manuel",
+            "wall": "Murs uniquement"
+          }
+        },
         "creatureDead": {
-          "name": "Éviter les créatures mortes",
+          "name": "[Créature] Passer le mort",
           "hint": "Les créatures mortes ne devraient pas fournir d'abri."
-        },        
+        },
         "creatureMode": {
+          "name": "[Créature] Mode intersection",
+          "hint": "Quels côtés sont utilisés pour déterminer si un jeton constitue un obstacle.",
           "choices": {
             "any": "Intersection de n'importe quel côté",
-            "opposite": "Intersection de 2 côtés opposés"    
+            "opposite": "Intersection de 2 côtés opposés"
           }
         },
         "creatureProne": {
-          "name": "Éviter les créatures À terre",
+          "name": "[Créature] Passer À terre",
           "hint": "Les créatures À terre ne devraient pas fournir d'abri."
+        },
+        "creatureSide": {
+          "name": "[Créature] Échelle intersection",
+          "hint": "Rapport d'échelle pour les jetons utilisés comme obstacles. Une valeur inférieure à « 1 » réduit la zone de collision des jetons."
+        },
+        "spread": {
+          "hint": "Dispersez du centre du jeton en 8 points en se déplaçant vers les coins. Utilise seulement le centre à \"0\" et l'allonge des coins à \"0,5\"."
+        },
+        "wallDefaultLevel": {
+          "name": "[Mur] Niveau par défaut",
+          "hint": "Le niveau d'abri par défaut fourni par un mur."
+        },
+        "wallDefaultMode": {
+          "name": "[Mur] Mode par défaut",
+          "hint": "Mode par défaut pour les murs. Lorsque l'option \"Abri si déplacement\" est sélectionnée, le mur offrira un abri s'il restreint aussi le déplacement.",
+          "choices": {
+            "move": "Abri si déplacement",
+            "none": "Pas d'abri",
+            "normal": "Fournir un abri"
+          }
+        },
+        "wallOrigin": {
+          "name": "[Mur] Origine de la dispersion"
+        },
+        "wallTarget": {
+          "name": "[Mur] Dispersion de la cible"
         }
       },
       "betterChat": {
@@ -271,7 +310,7 @@
         "title": "Dépôt sur la scène",
         "enabled": {
           "name": "Activé",
-          "hint": "Autoriser les utilisateurs à déposer des éléments sur le canevas en maintenant la touche attribuée."
+          "hint": "Autoriser les utilisateurs à déposer des objets sur le canevas en maintenant la touche assignée. Ceci contourne complètement le système d'échange."
         },
         "light": {
           "name": "Source de lumière",
@@ -478,9 +517,13 @@
     },
     "autoCover": {
       "creature": "Abri par la créature",
+      "default": "Par défaut ({entry})",
+      "effect": "Abri",
       "greater": "Abri supérieur",
       "greater-prone": "Abri supérieur en étant À terre",
       "lesser": "Abri inférieur",
+      "level": "Niveau d'abri",
+      "mode": "Mode abri",
       "none": "Pas d'abri",
       "override": "Ignorer l'abri",
       "overriden": "Abri ignoré",
@@ -808,6 +851,12 @@
     "droppeth": {
       "dialog": {
         "button": "Dépose",
+        "mixed": {
+          "button": "Donner",
+          "multi": "Combien d'objets souhaitez-vous donner/déposer ?",
+          "single": "Souhaitez-vous déposer ou donner l'objet ?",
+          "title": "Donner/Déposer : {item}"
+        },
         "prompt": "Combien d'objets souhaitez-vous déposer ?",
         "title": "Objet déposé au sol"
       },
@@ -1209,6 +1258,9 @@
       "merge": {
         "none": "Impossible de trouver un message de dégâts approprié avec lequel fusionner."
       },
+      "primary-target": {
+        "tooltip": "Frappe lancée sur la cible primaire"
+      },
       "reroll": {
         "title": "Relancer le test de sauvegarde",
         "yes": "Relancer",
@@ -1233,6 +1285,8 @@
       "tooltip": {
         "adjustment": "Ajustment : {value}",
         "dcWithValue": "DD {dc}",
+        "discarded": "Dé jeté",
+        "previous": "Dé précédent",
         "reroll": "Peut relancer le jet de sauvegarde",
         "result": {
           "format": "Résultat : {result}",
