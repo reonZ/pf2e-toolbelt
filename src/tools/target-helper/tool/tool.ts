@@ -175,7 +175,6 @@ class TargetHelperTool extends ModuleTool<ToolSettings> {
         this.#queryUpdateEmitable.activate();
         this.#preCreateChatMessageHook.activate();
         this.#createRegionTemplateHook.toggle(this.settings.template);
-        this.#textEditorEnrichHTMLWrapper.activate();
 
         document.body.classList.toggle(COLORBLIND_CLASS, this.settings.colorblind);
         document.body.addEventListener("dragstart", this.#onDragStart.bind(this), true);
@@ -184,6 +183,7 @@ class TargetHelperTool extends ModuleTool<ToolSettings> {
     ready() {
         if (!this.settings.enabled) return;
 
+        this.#textEditorEnrichHTMLWrapper.activate();
         this.#messageRenderHTMLWrapper.toggle(this.settings.targets || this.settings.checks);
         this.#debounceRefreshMessages();
     }
