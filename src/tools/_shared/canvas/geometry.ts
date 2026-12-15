@@ -26,6 +26,18 @@ const TOKEN_FACES_B: TokenFaceIndices[] = [
     [0, 1, 4], // bottom
 ];
 
+function boundaryShapeBetweenTokensCenters(a: TokenDocumentPF2e, b: TokenDocumentPF2e): PIXI.Rectangle {
+    const { x: xA, y: yA } = a.center;
+    const { x: xB, y: yB } = b.center;
+
+    const x1 = Math.min(xA, xB);
+    const x2 = Math.max(xA, xB);
+    const y1 = Math.min(yA, yB);
+    const y2 = Math.max(yA, yB);
+
+    return new PIXI.Rectangle(x1, y1, x2 - x1, y2 - y1);
+}
+
 function lineIntersect(origin: Point, target: Point, debug: boolean): boolean {
     const intersects = CONFIG.Canvas.polygonBackends.move.testCollision(origin, target, { type: "move", mode: "any" });
 
@@ -264,6 +276,7 @@ type TokenFaceIndices = [number, number, number];
 
 export {
     api,
+    boundaryShapeBetweenTokensCenters,
     createSpreadRaysGenerator,
     createTokenSpreadGenerator,
     generateSpreadRay,
@@ -274,4 +287,5 @@ export {
     TOKEN_FACES_A,
     TOKEN_FACES_B,
 };
+
 export type { GeneratedSpreadRay, RectEdge, RectEdges, SpreadRaysGenerator, TokenFaceIndices, Triangle };

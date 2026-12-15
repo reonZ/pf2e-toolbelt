@@ -24,6 +24,7 @@ import {
 } from "foundry-helpers";
 import { ModuleTool, ToolSettingsList } from "module-tool";
 import {
+    boundaryShapeBetweenTokensCenters,
     clearDebug,
     CoverHighlightRenderer,
     CoverLevel,
@@ -350,7 +351,7 @@ class AutoCoverTool extends ModuleTool<ToolSettings> {
         const scene = origin.scene;
         if (!scene || scene !== canvas.scene || !canvas.walls.quadtree) return;
 
-        const boundaryShape = origin.bounds.enlarge(target.bounds);
+        const boundaryShape = boundaryShapeBetweenTokensCenters(origin, target);
         if (boundaryShape.width === 0 && boundaryShape.height === 0) return;
 
         const walls = canvas.walls.quadtree.getObjects(boundaryShape).filter(({ document: wall, edge }) => {
