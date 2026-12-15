@@ -105,7 +105,7 @@ class BetterChatTool extends ModuleTool<ToolSettings> {
     }
 
     #renderChatMessageAverageDamage(message: ChatMessagePF2e, html: HTMLElement) {
-        if (!message.isDamageRoll) return;
+        if (!message.isContentVisible || !message.isDamageRoll) return;
 
         const roll = message.rolls.find((roll): roll is Rolled<DamageRoll> => !roll.options.splashOnly);
         if (!roll || (!roll.options.showBreakdown && !game.user.isGM)) return;
