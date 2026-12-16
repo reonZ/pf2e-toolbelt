@@ -1,3 +1,11 @@
+# 3.62.1
+
+- `Auto Cover`:
+  - fix checking for collisions with walls that are parallel to a token edge
+    - the module now look only for walls that are found inside a rectangle made from both tokens' center, this means that it won't return a cover even if the token is partially inside a wall (until 50% in)
+- `Better Chat Message`:
+  - fix showing background average damage on private messages
+
 # 3.62.0
 
 - `Target Helper`:
