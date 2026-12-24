@@ -1,3 +1,8 @@
+# 3.62.2
+
+- `Better Chat Message`:
+  - no longer use deprecated `diceSoNiceMessageProcessed` hook as it will be removed in the following days
+
 # 3.62.1
 
 - `Auto Cover`:
