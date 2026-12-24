@@ -20,7 +20,7 @@ const AVERAGE_SETTING_TYPES = ["disabled", "standalone", "background"] as const;
 class BetterChatTool extends ModuleTool<ToolSettings> {
     #mergeDamageHooks = [
         createToggleHook("renderChatMessageHTML", renderChatMessageMergeDamage.bind(this)),
-        createToggleHook("diceSoNiceMessageProcessed", this.#onDiceSoNiceMessageProcessed.bind(this)),
+        createToggleHook("diceSoNiceMessagePreProcessed", this.#onDiceSoNiceMessagePreProcessed.bind(this)),
     ];
 
     #averageHook = createToggleHook("renderChatMessageHTML", this.#renderChatMessageAverageDamage.bind(this));
@@ -141,7 +141,7 @@ class BetterChatTool extends ModuleTool<ToolSettings> {
         diceRollElement?.insertAdjacentHTML("beforebegin", template);
     }
 
-    #onDiceSoNiceMessageProcessed(messageId: string, interception: { willTrigger3DRoll: boolean }) {
+    #onDiceSoNiceMessagePreProcessed(messageId: string, interception: { willTrigger3DRoll: boolean }) {
         const message = game.messages.get(messageId);
         if (!message) return;
 
