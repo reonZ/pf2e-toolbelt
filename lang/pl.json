@@ -1,4 +1,12 @@
 {
+  "TYPES": {
+    "RegionBehavior": {
+      "pf2e-toolbelt": {
+        "difficult-terrain": "[Toolbelt] Trudny teren",
+        "effect": "[Toolbelt] Dodaj efekt"
+      }
+    }
+  },
   "PF2E.RuleElement.Actionable": "Wykonalny",
   "PF2E.RuleElement.ItemCast": "Przedmiot rzucania zaklęcia",
   "LEVIKTIMES": {
@@ -41,6 +49,10 @@
         "action": {
           "name": "Makro akcji",
           "hint": "Dodaje możliwość powiązania makra z akcjami/atutami."
+        },
+        "actionable": {
+          "name": "Przycisk „Użyj” przy każdej akcji",
+          "hint": "Dodaje przycisk „Użyj” do wszystkich akcji na kartach. Użycie akcji tym przyciskiem dodaje opcję rzutu, która pozwala odróżnić je od samego wysłania akcji na czat."
         },
         "apply": {
           "name": "Automatyczna aplikacja efektu",
@@ -108,19 +120,58 @@
       },
       "autoCover": {
         "title": "Automatyczna osłona",
+        "coverEnabled": {
+          "name": "Tryb osłony",
+          "hint": "W trybie ręcznym moduł nie oblicza osłony. Możesz ją ustawić w oknie modyfikatorów.",
+          "choices": {
+            "both": "Ściany i stworzenia",
+            "creature": "Tylko stworzenia",
+            "disabled": "Wyłączony",
+            "manual": "Ręczny",
+            "wall": "Tylko ściany"
+          }
+        },
         "creatureDead": {
-          "name": "Pomiń martwe stworzenia",
+          "name": "[Stworzenie] Pomiń martwe stworzenia",
           "hint": "Martwe stworzenia nie powinny zapewniać osłony."
         },
         "creatureMode": {
+          "name": "[Stworzenie] Sposób sprawdzania przecięcia",
+          "hint": "Określa, które boki żetonu są brane pod uwagę przy sprawdzaniu, czy stanowi on przeszkodę.",
           "choices": {
             "any": "Przecięcie dowolnego boku",
-            "opposite": "Przecięcie dwóch przeciwległych boków"      
+            "opposite": "Przecięcie dwóch przeciwległych boków"
           }
         },
         "creatureProne": {
-          "name": "Pomiń leżące stworzenia",
+          "name": "[Stworzenie] Pomiń leżące stworzenia",
           "hint": "Stworzenia leżące nie powinny zapewniać osłony."
+        },
+        "creatureSide": {
+          "name": "[Stworzenie] Skala obszaru przecięcia",
+          "hint": "Skala obszaru żetonu przy sprawdzaniu, czy stanowi on przeszkodę. Wartość poniżej 1 zmniejsza ten obszar."
+        },
+        "spread": {
+          "hint": "Rozsuwa osiem punktów od środka żetonu w stronę narożników. Przy wartości 0 uwzględnia tylko środek, a przy 0,5 punkty sięgają narożników."
+        },
+        "wallDefaultLevel": {
+          "name": "[Ściana] Domyślny poziom",
+          "hint": "Domyślny poziom osłony zapewnianej przez ścianę."
+        },
+        "wallDefaultMode": {
+          "name": "[Ściana] Domyślny tryb",
+          "hint": "Domyślny tryb działania ścian. Po wybraniu opcji „Osłona przy ograniczeniu ruchu” ściana zapewnia osłonę tylko wtedy, gdy ogranicza też ruch.",
+          "choices": {
+            "move": "Osłona przy ograniczeniu ruchu",
+            "none": "Brak osłony",
+            "normal": "Zapewnia osłonę"
+          }
+        },
+        "wallOrigin": {
+          "name": "[Ściana] Rozstaw punktów początkowych"
+        },
+        "wallTarget": {
+          "name": "[Ściana] Rozstaw punktów celu"
         }
       },
       "betterChat": {
@@ -259,7 +310,7 @@
         "title": "Upuszczanie",
         "enabled": {
           "name": "Włączone",
-          "hint": "Umożliwia użytkownikom upuszczanie elementów na płótnie poprzez przytrzymanie przypisanego klawisza."
+          "hint": "Przytrzymując przypisany klawisz, użytkownicy mogą upuszczać przedmioty na planszy z całkowitym pominięciem systemu handlu."
         },
         "light": {
           "name": "Źródło światła",
@@ -347,6 +398,10 @@
           "name": "Wiadomości dotyczące testów",
           "hint": "Ulepsza proste wiadomości zapisu liniowego do czegoś, co może być używane przez funkcję. Dodaje również więcej szczegółów."
         },
+        "colorblind": {
+          "name": "Użyj palety dla osób z zaburzeniami widzenia barw",
+          "hint": "Zmienia kolory wyników rzutów obronnych na łatwiejsze do rozróżnienia dla osób z zaburzeniami widzenia barw."
+        },
         "enabled": {
           "name": "Włączone",
           "hint": "Włącz funkcję \"Pomocnik celowania\" na twoim świecie."
@@ -354,6 +409,10 @@
         "expend": {
           "name": "Przycisk Wykorzystaj amunicję",
           "hint": "Dodaj przycisk w sekcji powiadomień dotyczących obszaru, aby zużyć amunicję/granaty."
+        },
+        "skipDice": {
+          "name": "Natychmiastowa aktualizacja z „Dice So Nice!”",
+          "hint": "Aktualizuje wiadomość bez czekania na zakończenie animacji kości 3D podczas rzutów obronnych."
         },
         "small": {
           "name": "Małe przyciski obrażeń",
@@ -458,9 +517,13 @@
     },
     "autoCover": {
       "creature": "Osłona od stworzenia",
+      "default": "Domyślnie ({entry})",
+      "effect": "Osłona",
       "greater": "Większa osłona",
       "greater-prone": "Większa osłona od przewrócenia",
       "lesser": "Mniejsza osłona\n",
+      "level": "Poziom osłony",
+      "mode": "Tryb osłony",
       "none": "Brak osłony",
       "override": "Nadpisanie osłony",
       "overriden": "Nadpisana osłona",
@@ -788,6 +851,12 @@
     "droppeth": {
       "dialog": {
         "button": "Upuszczanie",
+        "mixed": {
+          "button": "Przekaż",
+          "multi": "Ile przedmiotów chcesz upuścić lub przekazać?",
+          "single": "Czy chcesz upuścić przedmiot, czy go przekazać?",
+          "title": "Upuść lub przekaż – {item}"
+        },
         "prompt": "Ile przedmiotów chcesz upuścić?",
         "title": "Upuszczanie Przedmiotu"
       },
@@ -922,6 +991,54 @@
         },
         "send-to-chat": "Wyślij na czat",
         "title": "Śledzenie identyfikacji przedmiotów"
+      }
+    },
+    "regions": {
+      "difficult-terrain": {
+      },
+      "effect": {
+        "level": {
+          "hint": "(Opcjonalnie) Zastępuje domyślny poziom efektu.",
+          "label": "Zmień poziom"
+        },
+        "locked": {
+          "console": "Jeśli efekt nadal działa, choć aktor opuścił region Toolbelt, wpisz w konsoli polecenie game.actors.get(\"{actor}\").items.get(\"{item}\").delete({context})",
+          "notify": "Region Toolbelt blokuje ten efekt. Szczegóły znajdziesz w konsoli (F12)."
+        },
+        "uuid": {
+          "error": "musi być przedmiotem typu „Efekt” ze świata lub kompendium",
+          "hint": "Identyfikator źródłowy efektu ze świata lub kompendium.",
+          "label": "UUID efektu"
+        }
+      },
+      "shared": {
+        "affects": {
+          "alliance": {
+            "choices": {
+              "all": "Wszyscy",
+              "party": "Strona drużyny",
+              "opposition": "Strona przeciwników",
+              "allies": "Sojuszniczy aktorzy",
+              "enemies": "Wrodzy aktorzy"
+            },
+            "hint": "Wybierz aktorów objętych efektem według sojuszu lub nastawienia. Opcje „Sojuszniczy aktorzy” i „Wrodzy aktorzy” wymagają wskazania aktora źródłowego.",
+            "label": "Nastawienia objęte efektem"
+          },
+          "types": {
+            "hint": "Wybierz typy aktorów objętych efektem. Pozostaw puste, aby uwzględnić wszystkie typy.",
+            "label": "Typy objęte efektem"
+          }
+        },
+        "origin": {
+          "actor": {
+            "error": "musi być aktorem z tego świata",
+            "label": "Aktor źródłowy"
+          },
+          "hint": "(Opcjonalnie) Szablony systemowe podają tę wartość automatycznie. Wpisana tu wartość ma pierwszeństwo.",
+          "item": {
+            "label": "Przedmiot źródłowy"
+          }
+        }
       }
     },
     "resourceTracker": {
@@ -1141,6 +1258,9 @@
       "merge": {
         "none": "Nie znaleziono odpowiedniego komunikatu o obrażeniach, który można by połączyć."
       },
+      "primary-target": {
+        "tooltip": "Wykonaj rzut ataku przeciwko głównemu celowi"
+      },
       "reroll": {
         "title": "Przerzuć ponowny test rzutu obronnego",
         "yes": "Ponowny rzut",
@@ -1165,6 +1285,8 @@
       "tooltip": {
         "adjustment": "Dostosowanie: {value}",
         "dcWithValue": "ST {dc}",
+        "discarded": "Odrzucona kość",
+        "previous": "Poprzednia kość",
         "reroll": "Może przerzucić rzut obronny",
         "result": {
           "format": "Wynik: {result}",
